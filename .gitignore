@@ -1,1 +1,10 @@
+# Build output
+**/bin/
+**/obj/
+
+# Local SQLite database and journal files
+/SkillSnap.Api/*.db
+/SkillSnap.Api/*.db-shm
+/SkillSnap.Api/*.db-wal
+
 /SkillSnap.Api/wwwroot/uploads/
