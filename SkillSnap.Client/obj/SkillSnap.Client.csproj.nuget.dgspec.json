@@ -1,28 +1,31 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\jason\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Client\\SkillSnap.Client.csproj": {}
+    "C:\\Users\\Jason Martinez\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Client\\SkillSnap.Client.csproj": {}
   },
   "projects": {
-    "C:\\Users\\jason\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Client\\SkillSnap.Client.csproj": {
+    "C:\\Users\\Jason Martinez\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Client\\SkillSnap.Client.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\jason\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Client\\SkillSnap.Client.csproj",
+        "projectUniqueName": "C:\\Users\\Jason Martinez\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Client\\SkillSnap.Client.csproj",
         "projectName": "SkillSnap.Client",
-        "projectPath": "C:\\Users\\jason\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Client\\SkillSnap.Client.csproj",
-        "packagesPath": "C:\\Users\\jason\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\jason\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Client\\obj\\",
+        "projectPath": "C:\\Users\\Jason Martinez\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Client\\SkillSnap.Client.csproj",
+        "packagesPath": "C:\\Users\\Jason Martinez\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Jason Martinez\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Client\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\jason\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Jason Martinez\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -30,8 +33,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\jason\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Shared\\SkillSnap.Shared.csproj": {
-                "projectPath": "C:\\Users\\jason\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Shared\\SkillSnap.Shared.csproj"
+              "C:\\Users\\Jason Martinez\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Shared\\SkillSnap.Shared.csproj": {
+                "projectPath": "C:\\Users\\Jason Martinez\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Shared\\SkillSnap.Shared.csproj"
               }
             }
           }
@@ -46,7 +49,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net10.0": {
@@ -56,7 +59,7 @@
             "Microsoft.AspNetCore.App.Internal.Assets": {
               "suppressParent": "All",
               "target": "Package",
-              "version": "[10.0.15, )",
+              "version": "[10.0.8, )",
               "autoReferenced": true
             },
             "Microsoft.AspNetCore.Components.WebAssembly": {
@@ -75,13 +78,13 @@
             "Microsoft.NET.ILLink.Tasks": {
               "suppressParent": "All",
               "target": "Package",
-              "version": "[10.0.15, )",
+              "version": "[10.0.8, )",
               "autoReferenced": true
             },
             "Microsoft.NET.Sdk.WebAssembly.Pack": {
               "suppressParent": "All",
               "target": "Package",
-              "version": "[10.0.15, )",
+              "version": "[10.0.8, )",
               "autoReferenced": true
             }
           },
@@ -99,7 +102,7 @@
           "downloadDependencies": [
             {
               "name": "Microsoft.NETCore.App.Runtime.Mono.browser-wasm",
-              "version": "[10.0.15, 10.0.15]"
+              "version": "[10.0.8, 10.0.8]"
             }
           ],
           "frameworkReferences": {
@@ -107,7 +110,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -390,25 +393,28 @@
         }
       }
     },
-    "C:\\Users\\jason\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Shared\\SkillSnap.Shared.csproj": {
+    "C:\\Users\\Jason Martinez\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Shared\\SkillSnap.Shared.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\jason\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Shared\\SkillSnap.Shared.csproj",
+        "projectUniqueName": "C:\\Users\\Jason Martinez\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Shared\\SkillSnap.Shared.csproj",
         "projectName": "SkillSnap.Shared",
-        "projectPath": "C:\\Users\\jason\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Shared\\SkillSnap.Shared.csproj",
-        "packagesPath": "C:\\Users\\jason\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\jason\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Shared\\obj\\",
+        "projectPath": "C:\\Users\\Jason Martinez\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Shared\\SkillSnap.Shared.csproj",
+        "packagesPath": "C:\\Users\\Jason Martinez\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Jason Martinez\\Documents\\GitHub\\SkillSnapProject\\SkillSnap.Shared\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\jason\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Jason Martinez\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -428,7 +434,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net10.0": {
@@ -450,7 +456,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

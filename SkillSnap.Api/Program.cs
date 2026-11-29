@@ -7,6 +7,7 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 using SkillSnap.Api;
 using SkillSnap.Api.Models;
+using SkillSnap.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 var webRootPath = builder.Environment.WebRootPath
@@ -16,6 +17,7 @@ builder.Environment.WebRootPath = webRootPath;
 builder.Environment.WebRootFileProvider = new PhysicalFileProvider(webRootPath);
 
 builder.Services.AddControllers();
+builder.Services.AddSingleton<ProjectImageStorage>();
 builder.Services.AddMemoryCache();
 builder.Services.AddCors(options =>
 {
@@ -57,6 +59,7 @@ builder.Services.AddAuthentication(options =>
     });
 
 var app = builder.Build();
+app.Services.GetRequiredService<ProjectImageStorage>();
 
 if (app.Environment.IsDevelopment())
 {

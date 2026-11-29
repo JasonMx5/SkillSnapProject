@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using SkillSnap.Api.Models;
+using SkillSnap.Api.Services;
 using ProjectImageUploadResponse = SkillSnap.Shared.Models.ProjectImageUploadResponse;
 using ProjectDetailsResponse = SkillSnap.Shared.Models.ProjectDetailsResponse;
 using ProjectEnrollmentAdminSummary = SkillSnap.Shared.Models.ProjectEnrollmentAdminSummary;
@@ -21,7 +22,7 @@ namespace SkillSnap.Api.Controllers;
 public class ProjectsController(
     SkillSnapContext context,
     IMemoryCache memoryCache,
-    IWebHostEnvironment environment,
+    ProjectImageStorage imageStorage,
     ILogger<ProjectsController> logger) : ControllerBase
 {
     private const string ProjectsCacheKey = "Projects_All";
@@ -303,24 +304,29 @@ public class ProjectsController(
             return BadRequest(new { message = "Upload a PNG, JPEG, or WebP image." });
         }
 
-        imageStream.Position = 0;
         var fileName = $"{Guid.NewGuid():N}{extension}";
-        var uploadsDirectory = Path.Combine(
-            environment.WebRootPath ?? Path.Combine(environment.ContentRootPath, "wwwroot"),
-            "uploads");
-        Directory.CreateDirectory(uploadsDirectory);
-
-        var imagePath = Path.Combine(uploadsDirectory, fileName);
-        await using (var destination = new FileStream(
-                         imagePath,
-                         FileMode.CreateNew,
-                         FileAccess.Write,
-                         FileShare.None))
-        {
-            await imageStream.CopyToAsync(destination, HttpContext.RequestAborted);
-        }
+        imageStream.Position = 0;
+        await imageStorage.SaveAsync(
+            fileName,
+            imageStream,
+            GetProjectImageContentType(extension),
+            HttpContext.RequestAborted);
 
         return Ok(new ProjectImageUploadResponse($"/uploads/{fileName}"));
+    }
+
+    [HttpGet("/uploads/{fileName}")]
+    public async Task<IActionResult> GetProjectImage(string fileName)
+    {
+        var extension = Path.GetExtension(fileName);
+        if (!Guid.TryParseExact(Path.GetFileNameWithoutExtension(fileName), "N", out _) ||
+            !TryGetProjectImageContentType(extension, out var contentType))
+        {
+            return NotFound();
+        }
+
+        var image = await imageStorage.OpenReadAsync(fileName, HttpContext.RequestAborted);
+        return image is null ? NotFound() : File(image, contentType);
     }
 
     [HttpPost]
@@ -392,5 +398,25 @@ public class ProjectsController(
         }
 
         return null;
+    }
+
+    private static string GetProjectImageContentType(string extension) => extension switch
+    {
+        ".png" => "image/png",
+        ".jpg" => "image/jpeg",
+        ".webp" => "image/webp",
+        _ => throw new ArgumentOutOfRangeException(nameof(extension), extension, "Unsupported image extension.")
+    };
+
+    private static bool TryGetProjectImageContentType(string extension, out string contentType)
+    {
+        contentType = extension.ToLowerInvariant() switch
+        {
+            ".png" => "image/png",
+            ".jpg" => "image/jpeg",
+            ".webp" => "image/webp",
+            _ => string.Empty
+        };
+        return contentType.Length > 0;
     }
 }
