@@ -3347,10 +3347,6 @@ C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\D
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\Microsoft.VisualBasic.Core.oa0ivpxjss.wasm
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\Microsoft.Win32.Primitives.73ed8hphgj.wasm
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\Microsoft.Win32.Registry.22ncz2iyf9.wasm
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Client.6pb0d9t072.wasm
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Client.95klrx4yp8.pdb
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Shared.jpj5btix0d.pdb
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Shared.wzm5gy6827.wasm
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.AppContext.2dp0f0ejq7.wasm
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Buffers.8vidsi8mmx.wasm
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Collections.74zlx30b7i.wasm
@@ -3516,7 +3512,6 @@ C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\D
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Xml.XmlSerializer.za5mns16iy.wasm
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.ucdpr4j4v7.wasm
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\WindowsBase.6306p4b7y4.wasm
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\dotnet.d4kude9zio.js
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\dotnet.native.f749u69f30.wasm
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\dotnet.native.rjbmzc4jpg.js
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\dotnet.runtime.r2kbxkuujc.js
@@ -3597,7 +3592,6 @@ C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\D
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.IO.FileSystem.Watcher.2pss0nqamx.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.ucdpr4j4v7.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Runtime.Extensions.7gffmsy02e.wasm.gz
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Client.6pb0d9t072.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.ComponentModel.Annotations.zhcplxg4oy.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\dotnet.native.rjbmzc4jpg.js.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Private.CoreLib.qs84b5aymh.wasm.gz
@@ -3605,7 +3599,6 @@ C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\D
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\Microsoft.Extensions.Configuration.sp4txptjad.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.ObjectModel.m28eg6rhv7.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Net.ServicePoint.8yy2rp8t01.wasm.gz
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Shared.wzm5gy6827.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Runtime.InteropServices.RuntimeInformation.k6or61xhbq.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Security.Claims.rnvmznsmir.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Net.WebSockets.perfrb39i1.wasm.gz
@@ -3645,7 +3638,6 @@ C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\D
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.IO.IsolatedStorage.c9c0rheycm.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Xml.XmlDocument.4t4sexnyaw.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Collections.74zlx30b7i.wasm.gz
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Shared.jpj5btix0d.pdb.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Xml.420qqu8b94.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.ValueTuple.37yuez73dj.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Xml.Linq.oywnbte638.wasm.gz
@@ -3670,7 +3662,6 @@ C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\D
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Xml.XPath.kq6o8cuziq.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\Microsoft.VisualBasic.Core.oa0ivpxjss.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Text.Encodings.Web.zl3zqgk0vk.wasm.gz
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Client.95klrx4yp8.pdb.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Diagnostics.Tools.8r0w546mgb.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Private.DataContractSerialization.j63mailp75.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.IO.Compression.FileSystem.7zrgwijmmi.wasm.gz
@@ -3728,7 +3719,6 @@ C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\D
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.ServiceModel.Web.f93tj7eoea.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Data.DataSetExtensions.97w5uv4ky2.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.IO.FileSystem.cty81b1k5j.wasm.gz
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\dotnet.d4kude9zio.js.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.IO.Compression.Brotli.j05vktvklp.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Collections.Immutable.to6qdoyt18.wasm.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\System.Threading.Thread.bmd799jukj.wasm.gz
@@ -4434,13 +4424,7 @@ C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\D
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\9w5rt3iwb1-{0}-tjcz0u77k5-tjcz0u77k5.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\ltxhxoeu6s-{0}-tptq2av103-tptq2av103.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\e417ssakjj-{0}-lfu7j35m59-lfu7j35m59.gz
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\cs05w6zh9e-{0}-wzm5gy6827-wzm5gy6827.gz
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\jvz9b5xf8n-{0}-jpj5btix0d-jpj5btix0d.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\e40dhskd4y-{0}-as1jtfs0a7-as1jtfs0a7.gz
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\bjcqwv8izl-{0}-6pb0d9t072-6pb0d9t072.gz
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\ogy9c9t6aq-{0}-95klrx4yp8-95klrx4yp8.gz
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\xz1jd095yr-{0}-d4kude9zio-d4kude9zio.gz
-C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\1pasuacf2h-{0}-nogbt8ild2-nogbt8ild2.gz
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\staticwebassets.build.json
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\staticwebassets.build.json.cache
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\staticwebassets.development.json
@@ -4451,3 +4435,19 @@ C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\D
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\refint\SkillSnap.Client.dll
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\SkillSnap.Client.pdb
 C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\ref\SkillSnap.Client.dll
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Client.eb0wttgmrt.pdb
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Client.z4ok2ogboq.wasm
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Shared.avkvy6u0ep.pdb
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Shared.u1k2cq1l66.wasm
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\dotnet.08fn318rug.js
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Client.z4ok2ogboq.wasm.gz
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Shared.u1k2cq1l66.wasm.gz
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Shared.avkvy6u0ep.pdb.gz
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\SkillSnap.Client.eb0wttgmrt.pdb.gz
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\bin\Debug\net10.0\wwwroot\_framework\dotnet.08fn318rug.js.gz
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\cs05w6zh9e-{0}-u1k2cq1l66-u1k2cq1l66.gz
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\jvz9b5xf8n-{0}-avkvy6u0ep-avkvy6u0ep.gz
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\bjcqwv8izl-{0}-z4ok2ogboq-z4ok2ogboq.gz
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\ogy9c9t6aq-{0}-eb0wttgmrt-eb0wttgmrt.gz
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\xz1jd095yr-{0}-08fn318rug-08fn318rug.gz
+C:\Users\Jason Martinez\Documents\GitHub\SkillSnapProject\SkillSnap.Client\obj\Debug\net10.0\compressed\1pasuacf2h-{0}-l39xd2p4io-l39xd2p4io.gz

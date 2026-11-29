@@ -1,6 +1,7 @@
 @using SkillSnap.Client.Services
 @using SkillSnap.Shared.Models
 @using System.Text.Json
+@inject AuthService AuthService
 @inject ProjectService ProjectService
 @inject UserSessionService UserSessionService
 @inject IJSRuntime JS
@@ -43,9 +44,18 @@
             <ValidationMessage For="@(() => NewProject.ImageUrl)" />
         </div>
         <div class="mb-3">
-            <label for="portfolio-user-id" class="form-label">Portfolio user ID</label>
-            <InputNumber id="portfolio-user-id" class="form-control" @bind-Value="NewProject.PortfolioUserId" />
-            <ValidationMessage For="@(() => NewProject.PortfolioUserId)" />
+            <label for="project-owner-name" class="form-label">Project owner</label>
+            <InputText id="project-owner-name" class="form-control" @bind-Value="NewProject.ProjectOwnerName" />
+            <ValidationMessage For="@(() => NewProject.ProjectOwnerName)" />
+        </div>
+        <div class="mb-3">
+            <label for="project-owner-email" class="form-label">Project owner account email</label>
+            <input id="project-owner-email"
+                   type="email"
+                   class="form-control"
+                   value="@AuthService.Email"
+                   readonly />
+            <div class="form-text">Your account is assigned to review this project's enrollment requests.</div>
         </div>
         <button type="submit" class="btn btn-primary d-inline-flex align-items-center gap-2 align-self-start" disabled="@(isSaving || isUploadingImage)">
             <AppIcon Name="plus" Size="17" />
@@ -121,9 +131,22 @@
                                     <ValidationMessage For="@(() => editingProject.ImageUrl)" />
                                 </div>
                                 <div class="mb-3">
-                                    <label for="edit-portfolio-user-id" class="form-label">Portfolio user ID</label>
-                                    <InputNumber id="edit-portfolio-user-id" class="form-control" @bind-Value="editingProject.PortfolioUserId" />
-                                    <ValidationMessage For="@(() => editingProject.PortfolioUserId)" />
+                                    <label for="edit-project-owner-name" class="form-label">Project owner</label>
+                                    <InputText id="edit-project-owner-name" class="form-control" @bind-Value="editingProject.ProjectOwnerName" />
+                                    <ValidationMessage For="@(() => editingProject.ProjectOwnerName)" />
+                                </div>
+                                <div class="mb-3">
+                                    <label for="edit-project-owner-email" class="form-label">Project owner account email</label>
+                                    <input id="edit-project-owner-email"
+                                           type="email"
+                                           class="form-control"
+                                           value="@editingProjectOwnerEmail"
+                                           readonly />
+                                    <div class="form-text">This is the account assigned to review enrollment requests.</div>
+                                    <div class="form-check mt-2">
+                                        <InputCheckbox id="clear-project-owner" class="form-check-input" @bind-Value="clearEditingOwner" />
+                                        <label class="form-check-label" for="clear-project-owner">Remove the current owner</label>
+                                    </div>
                                 </div>
                                 <button type="submit" class="btn btn-primary d-inline-flex align-items-center gap-2 me-2" disabled="@isSaving">
                                     <AppIcon Name="check" Size="16" />
@@ -139,6 +162,7 @@
                         {
                             <h3 class="h5">@project.Title</h3>
                             <p>@project.Description</p>
+                            <p class="text-muted">Project owner: @project.ProjectOwnerName</p>
                             <div class="mt-auto">
                                 <button type="button"
                                         class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-2 me-2"
@@ -164,8 +188,10 @@
 </section>
 
 @code {
-    private List<Project> projects = [];
+    private List<ManagedProject> projects = [];
     private Project editingProject = new();
+    private string editingProjectOwnerEmail = string.Empty;
+    private bool clearEditingOwner;
     private int? editingProjectId;
     private string? loadError;
     private string? saveError;
@@ -185,8 +211,8 @@
     {
         await SaveChange(async () =>
         {
-            await ProjectService.AddProjectAsync(NewProject);
-            UserSessionService.CurrentProject = new() { PortfolioUserId = 1 };
+            await ProjectService.AddProjectAsync(NewProject, AuthService.Email);
+            UserSessionService.CurrentProject = new();
         }, "add the project", "Project was added");
     }
 
@@ -199,7 +225,7 @@
                 return currentProject;
             }
 
-            currentProject = new() { PortfolioUserId = 1 };
+            currentProject = new();
             UserSessionService.CurrentProject = currentProject;
             return currentProject;
         }
@@ -210,7 +236,7 @@
         _ = InvokeAsync(StateHasChanged);
     }
 
-    private void BeginEdit(Project project)
+    private void BeginEdit(ManagedProject project)
     {
         editingProjectId = project.Id;
         editingProject = new Project
@@ -219,8 +245,10 @@
             Title = project.Title,
             Description = project.Description,
             ImageUrl = project.ImageUrl,
-            PortfolioUserId = project.PortfolioUserId
+            ProjectOwnerName = project.ProjectOwnerName
         };
+        editingProjectOwnerEmail = project.OwnerEmail ?? AuthService.Email ?? string.Empty;
+        clearEditingOwner = false;
         saveError = null;
     }
 
@@ -233,7 +261,10 @@
 
         await SaveChange(async () =>
         {
-            await ProjectService.UpdateProjectAsync(editingProject);
+            await ProjectService.UpdateProjectAsync(
+                editingProject,
+                editingProjectOwnerEmail,
+                clearEditingOwner);
             editingProjectId = null;
         }, "update the project", "Project was updated");
     }
@@ -286,7 +317,7 @@
         }
     }
 
-    private async Task DeleteProject(Project project)
+    private async Task DeleteProject(ManagedProject project)
     {
         if (!await JS.InvokeAsync<bool>("confirm", $"Delete the project '{project.Title}'?"))
         {
@@ -310,7 +341,7 @@
 
         try
         {
-            projects = await ProjectService.GetProjectsAsync();
+            projects = await ProjectService.GetManagedProjectsAsync();
         }
         catch (HttpRequestException exception)
         {
@@ -363,7 +394,7 @@
     {
         try
         {
-            projects = await ProjectService.GetProjectsAsync();
+            projects = await ProjectService.GetManagedProjectsAsync();
         }
         catch (HttpRequestException exception)
         {
@@ -391,7 +422,7 @@
     private static string GetRequestError(string action, HttpRequestException exception)
     {
         return exception.StatusCode is { } statusCode
-            ? $"Could not {action}. The API returned {(int)statusCode} ({statusCode})."
+            ? $"Could not {action}. The API returned {(int)statusCode} ({statusCode}): {exception.Message}"
             : $"Could not {action}. Check the connection and try again.";
     }
 

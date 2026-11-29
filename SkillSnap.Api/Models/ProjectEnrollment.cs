@@ -15,4 +15,10 @@ public class ProjectEnrollment
     public DateTime EnrolledAtUtc { get; set; }
 
     public ProjectEnrollmentStatus Status { get; set; } = ProjectEnrollmentStatus.Active;
+
+    public string? ExperienceSummary { get; set; }
+
+    public int? YearsExperience { get; set; }
+
+    public string? ContactEmail { get; set; }
 }

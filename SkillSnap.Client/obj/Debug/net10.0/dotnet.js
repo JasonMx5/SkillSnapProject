@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "SkillSnap.Client",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-hioQHe+oReBmzNtEiK/c+G27Jvn7hHq8k1oUWSzE6IM=",
+    "hash": "sha256-vUceAxxnKdy2GuJum+tVtVnHq4ibKbRGsM/8AbyeAT4=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.rjbmzc4jpg.js"
@@ -1242,8 +1242,8 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "SkillSnap.Shared.wasm",
-        "name": "SkillSnap.Shared.wzm5gy6827.wasm",
-        "hash": "sha256-VMRdI0TDpKDeq/1s5BWc9JyOBNaGlP1j7DsBAm32xwM=",
+        "name": "SkillSnap.Shared.u1k2cq1l66.wasm",
+        "hash": "sha256-AlZCWNYA32oKHnx0rbUUb/Tl8vRC7Y+cuBCeNpkhnNg=",
         "cache": "force-cache"
       },
       {
@@ -1254,22 +1254,22 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "SkillSnap.Client.wasm",
-        "name": "SkillSnap.Client.6pb0d9t072.wasm",
-        "hash": "sha256-xgP/VAJWkY/qiQTZBmfEgq3VneTkyZ+Yf2t26tgkxPU=",
+        "name": "SkillSnap.Client.z4ok2ogboq.wasm",
+        "hash": "sha256-zebgyURqcS7zEXSska15qdxyZXlARqe28tAZFHfO0OY=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "SkillSnap.Shared.pdb",
-        "name": "SkillSnap.Shared.jpj5btix0d.pdb",
-        "hash": "sha256-B9L7CnCsg3l/9Kivc08v86DdayKUfioMFMX+KQ9O88g=",
+        "name": "SkillSnap.Shared.avkvy6u0ep.pdb",
+        "hash": "sha256-ZpUz4eJzuqoKC4Ia360eEIcghjxhMxMahSixUg+Oq9g=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "SkillSnap.Client.pdb",
-        "name": "SkillSnap.Client.95klrx4yp8.pdb",
-        "hash": "sha256-PTgM5VFtgSdw5FrS20PAabRBZNqt4ERG6JFiq0cta+A=",
+        "name": "SkillSnap.Client.eb0wttgmrt.pdb",
+        "hash": "sha256-mhrMkB0ZmgFvIxQC1LxqQVOLB0qy3Mxbe4js/0kfPy8=",
         "cache": "force-cache"
       }
     ],

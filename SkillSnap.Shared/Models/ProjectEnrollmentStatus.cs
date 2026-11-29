@@ -16,6 +16,9 @@ public sealed record ProjectEnrollmentAdminSummary(
     string UserId,
     string Email,
     ProjectEnrollmentStatus Status,
-    DateTime EnrolledAtUtc);
+    DateTime EnrolledAtUtc,
+    string? ContactEmail,
+    string? ExperienceSummary,
+    int? YearsExperience);
 
 public sealed record ProjectEnrollmentStatusUpdateRequest(ProjectEnrollmentStatus Status);

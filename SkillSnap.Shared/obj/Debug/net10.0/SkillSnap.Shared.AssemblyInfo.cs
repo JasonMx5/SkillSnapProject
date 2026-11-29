@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SkillSnap.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c6862a1c9e9315a28b42c26feef6faa44bfbac84")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eade570d76910055691a7f57b336748d4398923a")]
 [assembly: System.Reflection.AssemblyProductAttribute("SkillSnap.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SkillSnap.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

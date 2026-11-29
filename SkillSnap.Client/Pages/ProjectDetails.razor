@@ -34,7 +34,7 @@ else if (project is not null)
             <div>
                 <span class="eyebrow">Project details</span>
                 <h1>@project.Title</h1>
-                <p>Explore the project and meet the portfolio owner.</p>
+                <p>Explore the project and meet the project owner.</p>
             </div>
         </header>
         @if (ProjectService.GetImageSource(project.ImageUrl) is { } imageSource)
@@ -66,61 +66,84 @@ else if (project is not null)
             {
                 <button type="button"
                         class="btn btn-primary d-inline-flex align-items-center gap-2"
-                        @onclick="Enroll"
+                        @onclick="() => showApplicationForm = true"
                         disabled="@isUpdatingEnrollment">
                     <AppIcon Name="plus" Size="17" />
-                    @(isUpdatingEnrollment ? "Enrolling..." : "Enroll")
+                    Apply to enroll
                 </button>
             }
         </div>
+
+        @if (showApplicationForm)
+        {
+            <section class="card p-4 mb-4" aria-labelledby="enrollment-application-heading">
+                <h2 id="enrollment-application-heading" class="h4">Enrollment application</h2>
+                <p>Share your relevant experience. The project owner will review this before approving your enrollment.</p>
+                <EditForm Model="@application" OnValidSubmit="SubmitEnrollmentApplication">
+                    <DataAnnotationsValidator />
+                    <ValidationSummary />
+                    <div class="mb-3">
+                        <label for="application-experience" class="form-label">Relevant experience</label>
+                        <InputTextArea id="application-experience"
+                                       class="form-control"
+                                       @bind-Value="application.ExperienceSummary"
+                                       rows="4" />
+                        <ValidationMessage For="@(() => application.ExperienceSummary)" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="application-years" class="form-label">Years of experience</label>
+                        <InputNumber id="application-years"
+                                     class="form-control"
+                                     @bind-Value="application.YearsExperience" />
+                        <ValidationMessage For="@(() => application.YearsExperience)" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="application-contact-email" class="form-label">Contact email</label>
+                        <InputText id="application-contact-email"
+                                   type="email"
+                                   class="form-control"
+                                   autocomplete="email"
+                                   @bind-Value="application.ContactEmail" />
+                        <ValidationMessage For="@(() => application.ContactEmail)" />
+                    </div>
+                    <button type="submit"
+                            class="btn btn-primary me-2"
+                            disabled="@isUpdatingEnrollment">
+                        @(isUpdatingEnrollment ? "Submitting..." : "Submit application")
+                    </button>
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            @onclick="CancelEnrollmentApplication"
+                            disabled="@isUpdatingEnrollment">
+                        Cancel
+                    </button>
+                </EditForm>
+            </section>
+        }
 
         @if (actionError is not null)
         {
             <div class="alert alert-danger" role="alert">@actionError</div>
         }
 
-        @if (project.Owner is not null)
+        @if (!string.IsNullOrWhiteSpace(project.ProjectOwnerName) ||
+            !string.IsNullOrWhiteSpace(project.ProjectOwnerEmail))
         {
             <section class="card owner-card p-4 mb-4">
                 <h2 class="h4">Project owner</h2>
-                <div class="d-flex align-items-start gap-3">
-                    @if (ProjectService.GetImageSource(project.Owner.ProfileImageUrl) is { } ownerImageSource)
-                    {
-                        <img src="@ownerImageSource"
-                             alt="@project.Owner.Name"
-                             class="rounded-circle"
-                             style="width: 5rem; height: 5rem; object-fit: cover" />
-                    }
-                    <div>
-                        <h3 class="h5">@project.Owner.Name</h3>
-                        <p class="mb-0">@project.Owner.Bio</p>
-                    </div>
-                </div>
+                @if (!string.IsNullOrWhiteSpace(project.ProjectOwnerName))
+                {
+                    <h3 class="h5 mb-0">@project.ProjectOwnerName</h3>
+                }
+                @if (!string.IsNullOrWhiteSpace(project.ProjectOwnerEmail))
+                {
+                    <p class="mb-0">@project.ProjectOwnerEmail</p>
+                }
             </section>
         }
-
-        <section class="mb-4">
-            <h2 class="h4">Portfolio owner's skills</h2>
-            @if (project.OwnerSkills.Count == 0)
-            {
-                <p>No skills have been added to the owner's profile.</p>
-            }
-            else
-            {
-                <ul class="list-inline">
-                    @foreach (var skill in project.OwnerSkills)
-                    {
-                        <li class="list-inline-item mb-2">
-                            <span class="badge rounded-pill bg-primary">@skill.Name</span>
-                            <span class="badge rounded-pill bg-secondary">@skill.Level</span>
-                        </li>
-                    }
-                </ul>
-            }
-        </section>
     </article>
 
-    @if (isAdmin)
+    @if (canManageProjectEnrollments)
     {
         <section class="card p-3">
             <h2 class="h4">Manage enrollments</h2>
@@ -141,9 +164,12 @@ else if (project is not null)
                 <div class="list-group">
                     @foreach (var enrollment in projectEnrollments)
                     {
-                        <div class="list-group-item d-flex justify-content-between align-items-center gap-3">
-                            <div>
-                                <span class="me-2">@enrollment.Email</span>
+                        <div class="list-group-item d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                            <div class="flex-grow-1">
+                                <p class="mb-1"><strong>Applicant account:</strong> @enrollment.Email</p>
+                                <p class="mb-1"><strong>Contact email:</strong> @(enrollment.ContactEmail ?? "Not provided")</p>
+                                <p class="mb-1"><strong>Years of experience:</strong> @(enrollment.YearsExperience?.ToString() ?? "Not provided")</p>
+                                <p class="mb-2"><strong>Experience:</strong> @(enrollment.ExperienceSummary ?? "Not provided")</p>
                                 <span class="badge @GetStatusClass(enrollment.Status)">@GetStatusLabel(enrollment.Status)</span>
                             </div>
                             @if (enrollment.Status == ProjectEnrollmentStatus.Pending)
@@ -178,6 +204,7 @@ else if (project is not null)
 
     private ProjectDetailsResponse? project;
     private List<ProjectEnrollmentAdminSummary> projectEnrollments = [];
+    private ProjectEnrollmentApplicationRequest application = new();
     private ProjectEnrollmentStatus? myEnrollmentStatus;
     private string? errorMessage;
     private string? noticeMessage;
@@ -187,8 +214,10 @@ else if (project is not null)
     private bool isLoading = true;
     private bool isLoadingAdminEnrollments;
     private bool isUpdatingEnrollment;
+    private bool showApplicationForm;
 
-    private bool isAdmin => AuthService.IsAuthenticated && UserSessionService.Role == "Admin";
+    private bool canManageProjectEnrollments =>
+        AuthService.IsAuthenticated && project?.CanManageEnrollments == true;
 
     protected override async Task OnParametersSetAsync()
     {
@@ -205,6 +234,11 @@ else if (project is not null)
         project = null;
         myEnrollmentStatus = null;
         projectEnrollments = [];
+        showApplicationForm = false;
+        application = new ProjectEnrollmentApplicationRequest
+        {
+            ContactEmail = AuthService.Email ?? string.Empty
+        };
 
         try
         {
@@ -270,7 +304,7 @@ else if (project is not null)
                 noticeMessage = "Loading your enrollment status timed out.";
             }
 
-            if (isAdmin)
+            if (canManageProjectEnrollments)
             {
                 await LoadProjectEnrollments();
             }
@@ -315,17 +349,18 @@ else if (project is not null)
         }
     }
 
-    private async Task Enroll()
+    private async Task SubmitEnrollmentApplication()
     {
         actionError = null;
         isUpdatingEnrollment = true;
 
         try
         {
-            await ProjectService.EnrollInProjectAsync(ProjectId);
+            await ProjectService.EnrollInProjectAsync(ProjectId, application);
             myEnrollmentStatus = ProjectEnrollmentStatus.Pending;
+            showApplicationForm = false;
 
-            if (isAdmin)
+            if (canManageProjectEnrollments)
             {
                 await LoadProjectEnrollments();
             }
@@ -356,6 +391,12 @@ else if (project is not null)
         }
     }
 
+    private void CancelEnrollmentApplication()
+    {
+        showApplicationForm = false;
+        actionError = null;
+    }
+
     private async Task Unenroll()
     {
         actionError = null;
@@ -366,7 +407,7 @@ else if (project is not null)
             await ProjectService.UnenrollFromProjectAsync(ProjectId);
             myEnrollmentStatus = null;
 
-            if (isAdmin)
+            if (canManageProjectEnrollments)
             {
                 await LoadProjectEnrollments();
             }

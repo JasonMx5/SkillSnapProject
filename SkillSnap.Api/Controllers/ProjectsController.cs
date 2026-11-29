@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
@@ -8,12 +9,13 @@ using SkillSnap.Api.Models;
 using SkillSnap.Api.Services;
 using ProjectImageUploadResponse = SkillSnap.Shared.Models.ProjectImageUploadResponse;
 using ProjectDetailsResponse = SkillSnap.Shared.Models.ProjectDetailsResponse;
+using ManagedProject = SkillSnap.Shared.Models.ManagedProject;
 using ProjectEnrollmentAdminSummary = SkillSnap.Shared.Models.ProjectEnrollmentAdminSummary;
+using ProjectEnrollmentApplicationRequest = SkillSnap.Shared.Models.ProjectEnrollmentApplicationRequest;
 using ProjectEnrollmentStatus = SkillSnap.Shared.Models.ProjectEnrollmentStatus;
 using ProjectEnrollmentStatusUpdateRequest = SkillSnap.Shared.Models.ProjectEnrollmentStatusUpdateRequest;
 using ProjectEnrollmentSummary = SkillSnap.Shared.Models.ProjectEnrollmentSummary;
-using ProjectOwnerDetails = SkillSnap.Shared.Models.ProjectOwnerDetails;
-using ProjectOwnerSkill = SkillSnap.Shared.Models.ProjectOwnerSkill;
+using ProjectManagementRequest = SkillSnap.Shared.Models.ProjectManagementRequest;
 
 namespace SkillSnap.Api.Controllers;
 
@@ -23,6 +25,7 @@ public class ProjectsController(
     SkillSnapContext context,
     IMemoryCache memoryCache,
     ProjectImageStorage imageStorage,
+    UserManager<ApplicationUser> userManager,
     ILogger<ProjectsController> logger) : ControllerBase
 {
     private const string ProjectsCacheKey = "Projects_All";
@@ -41,20 +44,14 @@ public class ProjectsController(
                 projects = await memoryCache.GetOrCreateAsync(ProjectsCacheKey, async entry =>
                 {
                     entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5);
-                    var projectEntities = await context.Projects
-                        .AsNoTracking()
-                        .Include(project => project.PortfolioUser)
-                        .ToListAsync();
+                    var projectEntities = await context.Projects.AsNoTracking().ToListAsync();
 
                     return projectEntities.Select(project => new ProjectResponse(
                         project.Id,
                         project.Title,
                         project.Description,
                         project.ImageUrl,
-                        project.PortfolioUserId,
-                        project.PortfolioUser is null
-                            ? null
-                            : new PortfolioUserSummary(project.PortfolioUser.Id, project.PortfolioUser.Name)))
+                        project.ProjectOwnerName))
                         .ToList();
                 });
             }
@@ -71,13 +68,32 @@ public class ProjectsController(
         }
     }
 
+    [HttpGet("manage")]
+    [Authorize(Roles = "Admin")]
+    public async Task<ActionResult<List<ManagedProject>>> GetProjectsForManagement()
+    {
+        return await context.Projects
+            .AsNoTracking()
+            .Include(project => project.OwnerUser)
+            .OrderBy(project => project.Title)
+            .Select(project => new ManagedProject(
+                project.Id,
+                project.Title,
+                project.Description,
+                project.ImageUrl,
+                project.ProjectOwnerName,
+                project.OwnerUser == null
+                    ? null
+                    : project.OwnerUser.Email))
+            .ToListAsync();
+    }
+
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ProjectDetailsResponse>> GetProjectDetails(int id)
     {
         var project = await context.Projects
             .AsNoTracking()
-            .Include(project => project.PortfolioUser)
-            .ThenInclude(portfolioUser => portfolioUser!.Skills)
+            .Include(project => project.OwnerUser)
             .FirstOrDefaultAsync(project => project.Id == id);
 
         if (project is null)
@@ -85,25 +101,14 @@ public class ProjectsController(
             return NotFound();
         }
 
-        var owner = project.PortfolioUser is null
-            ? null
-            : new ProjectOwnerDetails(
-                project.PortfolioUser.Id,
-                project.PortfolioUser.Name,
-                project.PortfolioUser.Bio,
-                project.PortfolioUser.ProfileImageUrl);
-        var ownerSkills = project.PortfolioUser?.Skills
-            .Select(skill => new ProjectOwnerSkill(skill.Id, skill.Name, skill.Level))
-            .ToList() ?? [];
-
         return new ProjectDetailsResponse(
             project.Id,
             project.Title,
             project.Description,
             project.ImageUrl,
-            project.PortfolioUserId,
-            owner,
-            ownerSkills);
+            project.ProjectOwnerName,
+            project.OwnerUser?.Email,
+            CanManageProjectEnrollments(project));
     }
 
     [HttpGet("enrollments")]
@@ -127,12 +132,18 @@ public class ProjectsController(
     }
 
     [HttpGet("{projectId:int}/enrollments")]
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     public async Task<ActionResult<List<ProjectEnrollmentAdminSummary>>> GetProjectEnrollments(int projectId)
     {
-        if (!await context.Projects.AnyAsync(project => project.Id == projectId))
+        var project = await context.Projects.FirstOrDefaultAsync(project => project.Id == projectId);
+        if (project is null)
         {
             return NotFound();
+        }
+
+        if (!CanManageProjectEnrollments(project))
+        {
+            return Forbid();
         }
 
         return await context.ProjectEnrollments
@@ -145,12 +156,15 @@ public class ProjectsController(
                     ? "Unknown user"
                     : enrollment.User.Email ?? enrollment.User.UserName ?? "Unknown user",
                 enrollment.Status,
-                enrollment.EnrolledAtUtc))
+                enrollment.EnrolledAtUtc,
+                enrollment.ContactEmail,
+                enrollment.ExperienceSummary,
+                enrollment.YearsExperience))
             .ToListAsync();
     }
 
     [HttpPut("{projectId:int}/enrollments/{userId}/status")]
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     public async Task<IActionResult> UpdateProjectEnrollmentStatus(
         int projectId,
         string userId,
@@ -168,6 +182,11 @@ public class ProjectsController(
         if (enrollment is null)
         {
             return NotFound();
+        }
+
+        if (enrollment.Project is null || !CanManageProjectEnrollments(enrollment.Project))
+        {
+            return Forbid();
         }
 
         if (enrollment.Status == request.Status)
@@ -207,7 +226,9 @@ public class ProjectsController(
 
     [HttpPost("{id:int}/enroll")]
     [Authorize]
-    public async Task<IActionResult> EnrollInProject(int id)
+    public async Task<IActionResult> EnrollInProject(
+        int id,
+        [FromBody] ProjectEnrollmentApplicationRequest request)
     {
         var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (string.IsNullOrWhiteSpace(userId))
@@ -231,7 +252,10 @@ public class ProjectsController(
             UserId = userId,
             ProjectId = id,
             EnrolledAtUtc = DateTime.UtcNow,
-            Status = ProjectEnrollmentStatus.Pending
+            Status = ProjectEnrollmentStatus.Pending,
+            ExperienceSummary = request.ExperienceSummary.Trim(),
+            YearsExperience = request.YearsExperience,
+            ContactEmail = request.ContactEmail.Trim()
         });
 
         try
@@ -331,18 +355,39 @@ public class ProjectsController(
 
     [HttpPost]
     [Authorize(Roles = "Admin")]
-    public async Task<ActionResult<Project>> CreateProject(Project project)
+    public async Task<ActionResult<ProjectResponse>> CreateProject(ProjectManagementRequest request)
     {
+        var project = new Project
+        {
+            Title = request.Title.Trim(),
+            Description = request.Description.Trim(),
+            ImageUrl = request.ImageUrl.Trim(),
+            ProjectOwnerName = request.ProjectOwnerName.Trim()
+        };
+        var ownerError = await UpdateProjectOwnerAsync(project, request);
+        if (ownerError is not null)
+        {
+            return BadRequest(new { message = ownerError });
+        }
+
         context.Projects.Add(project);
         await context.SaveChangesAsync();
         memoryCache.Remove(ProjectsCacheKey);
 
-        return StatusCode(StatusCodes.Status201Created, project);
+        return CreatedAtAction(
+            nameof(GetProjectDetails),
+            new { id = project.Id },
+            new ProjectResponse(
+                project.Id,
+                project.Title,
+                project.Description,
+                project.ImageUrl,
+                project.ProjectOwnerName));
     }
 
     [HttpPut("{id:int}")]
     [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> UpdateProject(int id, Project project)
+    public async Task<IActionResult> UpdateProject(int id, ProjectManagementRequest request)
     {
         var existingProject = await context.Projects.FindAsync(id);
         if (existingProject is null)
@@ -350,10 +395,16 @@ public class ProjectsController(
             return NotFound();
         }
 
-        existingProject.Title = project.Title;
-        existingProject.Description = project.Description;
-        existingProject.ImageUrl = project.ImageUrl;
-        existingProject.PortfolioUserId = project.PortfolioUserId;
+        var ownerError = await UpdateProjectOwnerAsync(existingProject, request);
+        if (ownerError is not null)
+        {
+            return BadRequest(new { message = ownerError });
+        }
+
+        existingProject.Title = request.Title.Trim();
+        existingProject.Description = request.Description.Trim();
+        existingProject.ImageUrl = request.ImageUrl.Trim();
+        existingProject.ProjectOwnerName = request.ProjectOwnerName.Trim();
 
         await context.SaveChangesAsync();
         memoryCache.Remove(ProjectsCacheKey);
@@ -418,5 +469,42 @@ public class ProjectsController(
             _ => string.Empty
         };
         return contentType.Length > 0;
+    }
+
+    private async Task<string?> UpdateProjectOwnerAsync(
+        Project project,
+        ProjectManagementRequest request)
+    {
+        if (request.ClearOwner && !string.IsNullOrWhiteSpace(request.OwnerEmail))
+        {
+            return "Choose an owner email or clear the owner, not both.";
+        }
+
+        if (request.ClearOwner)
+        {
+            project.OwnerUserId = null;
+            return null;
+        }
+
+        if (string.IsNullOrWhiteSpace(request.OwnerEmail))
+        {
+            return null;
+        }
+
+        var owner = await userManager.FindByEmailAsync(request.OwnerEmail.Trim());
+        if (owner is null)
+        {
+            return "No SkillSnap account matches the project owner email. Register that email first, or leave the optional field blank.";
+        }
+
+        project.OwnerUserId = owner.Id;
+        return null;
+    }
+
+    private bool CanManageProjectEnrollments(Project project)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return User.IsInRole("Admin") ||
+            (!string.IsNullOrWhiteSpace(userId) && project.OwnerUserId == userId);
     }
 }

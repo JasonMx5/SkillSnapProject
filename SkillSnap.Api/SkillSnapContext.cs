@@ -27,6 +27,18 @@ public class SkillSnapContext(DbContextOptions<SkillSnapContext> options)
             .HasForeignKey(project => project.PortfolioUserId)
             .OnDelete(DeleteBehavior.Cascade);
 
+        modelBuilder.Entity<PortfolioUser>()
+            .HasOne(portfolioUser => portfolioUser.OwnerUser)
+            .WithMany()
+            .HasForeignKey(portfolioUser => portfolioUser.OwnerUserId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        modelBuilder.Entity<Project>()
+            .HasOne(project => project.OwnerUser)
+            .WithMany()
+            .HasForeignKey(project => project.OwnerUserId)
+            .OnDelete(DeleteBehavior.SetNull);
+
         modelBuilder.Entity<ProjectEnrollment>()
             .HasKey(enrollment => new { enrollment.UserId, enrollment.ProjectId });
 

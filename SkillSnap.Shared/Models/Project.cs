@@ -17,6 +17,8 @@ public class Project
     [Required]
     public string ImageUrl { get; set; } = string.Empty;
 
-    [Range(1, int.MaxValue)]
-    public int PortfolioUserId { get; set; }
+    [Required]
+    [StringLength(100)]
+    public string ProjectOwnerName { get; set; } = string.Empty;
+
 }

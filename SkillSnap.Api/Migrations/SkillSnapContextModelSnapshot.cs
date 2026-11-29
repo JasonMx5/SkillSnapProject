@@ -251,8 +251,15 @@ namespace SkillSnap.Api.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("PortfolioUserId")
+                    b.Property<string>("OwnerUserId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("PortfolioUserId")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("ProjectOwnerName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -260,46 +267,11 @@ namespace SkillSnap.Api.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("OwnerUserId");
+
                     b.HasIndex("PortfolioUserId");
 
                     b.ToTable("Projects");
-                });
-
-            modelBuilder.Entity("SkillSnap.Api.Models.ProjectApplicationDocument", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("ContentType")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("OriginalFileName")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("ProjectId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("StorageFileName")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime>("UploadedAtUtc")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ProjectId", "UserId");
-
-                    b.HasIndex("UserId", "ProjectId");
-
-                    b.ToTable("ProjectApplicationDocuments");
                 });
 
             modelBuilder.Entity("SkillSnap.Api.Models.ProjectEnrollment", b =>
@@ -309,6 +281,9 @@ namespace SkillSnap.Api.Migrations
 
                     b.Property<int>("ProjectId")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("ContactEmail")
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("EnrolledAtUtc")
                         .HasColumnType("TEXT");
@@ -448,24 +423,19 @@ namespace SkillSnap.Api.Migrations
 
             modelBuilder.Entity("SkillSnap.Api.Models.Project", b =>
                 {
+                    b.HasOne("SkillSnap.Api.Models.ApplicationUser", "OwnerUser")
+                        .WithMany()
+                        .HasForeignKey("OwnerUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("SkillSnap.Api.Models.PortfolioUser", "PortfolioUser")
                         .WithMany("Projects")
                         .HasForeignKey("PortfolioUserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("OwnerUser");
 
                     b.Navigation("PortfolioUser");
-                });
-
-            modelBuilder.Entity("SkillSnap.Api.Models.ProjectApplicationDocument", b =>
-                {
-                    b.HasOne("SkillSnap.Api.Models.ProjectEnrollment", "Enrollment")
-                        .WithMany("Documents")
-                        .HasForeignKey("UserId", "ProjectId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Enrollment");
                 });
 
             modelBuilder.Entity("SkillSnap.Api.Models.ProjectEnrollment", b =>
@@ -522,11 +492,6 @@ namespace SkillSnap.Api.Migrations
                     b.Navigation("Projects");
 
                     b.Navigation("Skills");
-                });
-
-            modelBuilder.Entity("SkillSnap.Api.Models.ProjectEnrollment", b =>
-                {
-                    b.Navigation("Documents");
                 });
 #pragma warning restore 612, 618
         }

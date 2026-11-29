@@ -49,6 +49,10 @@ else
                     <div class="card-body d-flex flex-column p-4">
                         <h2 class="h5 card-title">@project.Title</h2>
                         <p class="card-text flex-grow-1">@project.Description</p>
+                        @if (!string.IsNullOrWhiteSpace(project.ProjectOwnerName))
+                        {
+                            <p class="text-muted">Project owner: @project.ProjectOwnerName</p>
+                        }
                         <div class="mt-auto">
                             @if (!AuthService.IsAuthenticated)
                             {
@@ -70,13 +74,11 @@ else
                             }
                             else
                             {
-                                <button type="button"
-                                        class="btn btn-primary d-inline-flex align-items-center gap-2"
-                                        @onclick="() => Enroll(project.Id)"
-                                        disabled="@isEnrolling">
+                                <a class="btn btn-primary d-inline-flex align-items-center gap-2"
+                                   href="@($"projects/{project.Id}")">
                                     <AppIcon Name="plus" Size="17" />
-                                    @(isEnrolling ? "Enrolling..." : "Enroll")
-                                </button>
+                                    Apply to enroll
+                                </a>
                             }
                             <a class="btn btn-outline-secondary ms-2" href="@($"projects/{project.Id}")">Details</a>
                         </div>
@@ -234,43 +236,6 @@ else
         errorMessage = null;
         noticeMessage = null;
         await LoadEnrollmentStatuses();
-    }
-
-    private async Task Enroll(int projectId)
-    {
-        errorMessage = null;
-        isEnrolling = true;
-
-        try
-        {
-            await ProjectService.EnrollInProjectAsync(projectId);
-            enrolledProjectStatuses[projectId] = ProjectEnrollmentStatus.Pending;
-        }
-        catch (HttpRequestException exception)
-        {
-            if (exception.StatusCode == System.Net.HttpStatusCode.Conflict)
-            {
-                enrolledProjectStatuses[projectId] = ProjectEnrollmentStatus.Pending;
-                noticeMessage = "You are already enrolled in this project.";
-            }
-            else if (exception.StatusCode == System.Net.HttpStatusCode.Unauthorized)
-            {
-                await AuthService.LogoutAsync();
-                noticeMessage = "Your session is no longer valid. Log in again to enroll.";
-            }
-            else
-            {
-                errorMessage = GetRequestError("enroll in this project", exception);
-            }
-        }
-        catch (OperationCanceledException)
-        {
-            errorMessage = "Enrollment timed out. Please try again.";
-        }
-        finally
-        {
-            isEnrolling = false;
-        }
     }
 
     private async Task Unenroll(int projectId)

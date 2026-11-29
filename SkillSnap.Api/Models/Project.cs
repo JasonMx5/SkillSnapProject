@@ -14,8 +14,14 @@ public class Project
 
     public string ImageUrl { get; set; } = string.Empty;
 
-    public int PortfolioUserId { get; set; }
+    public string ProjectOwnerName { get; set; } = string.Empty;
+
+    public int? PortfolioUserId { get; set; }
 
     [ForeignKey(nameof(PortfolioUserId))]
     public PortfolioUser? PortfolioUser { get; set; }
+
+    public string? OwnerUserId { get; set; }
+
+    public ApplicationUser? OwnerUser { get; set; }
 }

@@ -1,4 +1,5 @@
 using System.Net.Http.Json;
+using System.Text.Json;
 using Microsoft.AspNetCore.Components.Forms;
 using SkillSnap.Shared.Models;
 
@@ -19,6 +20,12 @@ public class ProjectService
     {
         var projects = await _httpClient.GetFromJsonAsync<List<Project>>("api/projects");
         return projects ?? throw new InvalidOperationException("The projects endpoint returned an empty response.");
+    }
+
+    public async Task<List<ManagedProject>> GetManagedProjectsAsync()
+    {
+        var projects = await _httpClient.GetFromJsonAsync<List<ManagedProject>>("api/projects/manage");
+        return projects ?? throw new InvalidOperationException("The managed projects endpoint returned an empty response.");
     }
 
     public async Task<ProjectDetailsResponse> GetProjectDetailsAsync(int projectId)
@@ -51,9 +58,11 @@ public class ProjectService
         response.EnsureSuccessStatusCode();
     }
 
-    public async Task EnrollInProjectAsync(int projectId)
+    public async Task EnrollInProjectAsync(
+        int projectId,
+        ProjectEnrollmentApplicationRequest request)
     {
-        using var response = await _httpClient.PostAsync($"api/projects/{projectId}/enroll", content: null);
+        using var response = await _httpClient.PostAsJsonAsync($"api/projects/{projectId}/enroll", request);
         response.EnsureSuccessStatusCode();
     }
 
@@ -63,16 +72,23 @@ public class ProjectService
         response.EnsureSuccessStatusCode();
     }
 
-    public async Task AddProjectAsync(Project newProject)
+    public async Task AddProjectAsync(Project newProject, string? ownerEmail)
     {
-        using var response = await _httpClient.PostAsJsonAsync("api/projects", newProject);
-        response.EnsureSuccessStatusCode();
+        using var response = await _httpClient.PostAsJsonAsync(
+            "api/projects",
+            CreateProjectManagementRequest(newProject, ownerEmail));
+        await EnsureProjectManagementSuccessAsync(response);
     }
 
-    public async Task UpdateProjectAsync(Project project)
+    public async Task UpdateProjectAsync(
+        Project project,
+        string? ownerEmail,
+        bool clearOwner)
     {
-        using var response = await _httpClient.PutAsJsonAsync($"api/projects/{project.Id}", project);
-        response.EnsureSuccessStatusCode();
+        using var response = await _httpClient.PutAsJsonAsync(
+            $"api/projects/{project.Id}",
+            CreateProjectManagementRequest(project, ownerEmail, clearOwner));
+        await EnsureProjectManagementSuccessAsync(response);
     }
 
     public async Task DeleteProjectAsync(int projectId)
@@ -130,5 +146,89 @@ public class ProjectService
         return Uri.TryCreate(apiBaseAddress, imageUrl, out var resolvedImageUrl)
             ? resolvedImageUrl.AbsoluteUri
             : null;
+    }
+
+    private static ProjectManagementRequest CreateProjectManagementRequest(
+        Project project,
+        string? ownerEmail,
+        bool clearOwner = false)
+    {
+        return new ProjectManagementRequest
+        {
+            Title = project.Title,
+            Description = project.Description,
+            ImageUrl = project.ImageUrl,
+            ProjectOwnerName = project.ProjectOwnerName,
+            OwnerEmail = clearOwner || string.IsNullOrWhiteSpace(ownerEmail) ? null : ownerEmail.Trim(),
+            ClearOwner = clearOwner
+        };
+    }
+
+    private static async Task EnsureProjectManagementSuccessAsync(HttpResponseMessage response)
+    {
+        if (response.IsSuccessStatusCode)
+        {
+            return;
+        }
+
+        var responseBody = await response.Content.ReadAsStringAsync();
+        var errorMessage = GetProjectManagementErrorMessage(responseBody);
+        throw new HttpRequestException(
+            errorMessage ?? "The API rejected the project request.",
+            null,
+            response.StatusCode);
+    }
+
+    private static string? GetProjectManagementErrorMessage(string responseBody)
+    {
+        if (string.IsNullOrWhiteSpace(responseBody))
+        {
+            return null;
+        }
+
+        try
+        {
+            using var document = JsonDocument.Parse(responseBody);
+            var root = document.RootElement;
+            if (root.TryGetProperty("message", out var message) &&
+                message.ValueKind == JsonValueKind.String)
+            {
+                return message.GetString();
+            }
+
+            if (root.TryGetProperty("errors", out var errors) &&
+                errors.ValueKind == JsonValueKind.Object)
+            {
+                var validationMessages = errors.EnumerateObject()
+                    .SelectMany(error => error.Value.ValueKind == JsonValueKind.Array
+                        ? error.Value.EnumerateArray()
+                            .Where(value => value.ValueKind == JsonValueKind.String)
+                            .Select(value => value.GetString())
+                        : []);
+                var combinedMessage = string.Join(" ", validationMessages);
+                if (!string.IsNullOrWhiteSpace(combinedMessage))
+                {
+                    return combinedMessage;
+                }
+            }
+
+            if (root.TryGetProperty("detail", out var detail) &&
+                detail.ValueKind == JsonValueKind.String)
+            {
+                return detail.GetString();
+            }
+
+            if (root.TryGetProperty("title", out var title) &&
+                title.ValueKind == JsonValueKind.String)
+            {
+                return title.GetString();
+            }
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+
+        return null;
     }
 }

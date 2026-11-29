@@ -7,8 +7,7 @@ public sealed record ProjectResponse(
     string Title,
     string Description,
     string ImageUrl,
-    int PortfolioUserId,
-    PortfolioUserSummary? PortfolioUser);
+    string ProjectOwnerName);
 
 public sealed record SkillResponse(
     int Id,
