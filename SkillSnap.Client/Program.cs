@@ -8,9 +8,37 @@ builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 
 var apiBaseAddressSetting = builder.Configuration["ApiBaseAddress"];
-if (!Uri.TryCreate(apiBaseAddressSetting, UriKind.Absolute, out var apiBaseAddress))
+var clientBaseAddress = new Uri(builder.HostEnvironment.BaseAddress);
+Uri? apiBaseAddress = null;
+
+if (Uri.TryCreate(apiBaseAddressSetting, UriKind.Absolute, out var configuredAddress)
+    && (configuredAddress.Scheme == Uri.UriSchemeHttp
+        || configuredAddress.Scheme == Uri.UriSchemeHttps))
 {
-    throw new InvalidOperationException("The ApiBaseAddress configuration must be an absolute URI.");
+    apiBaseAddress = configuredAddress.IsLoopback && !clientBaseAddress.IsLoopback
+        ? clientBaseAddress
+        : configuredAddress;
+}
+else if (!string.IsNullOrWhiteSpace(apiBaseAddressSetting)
+    && Uri.TryCreate(
+        clientBaseAddress,
+        apiBaseAddressSetting,
+        out var relativeAddress)
+    && (relativeAddress.Scheme == Uri.UriSchemeHttp
+        || relativeAddress.Scheme == Uri.UriSchemeHttps))
+{
+    apiBaseAddress = relativeAddress;
+}
+else if (string.IsNullOrWhiteSpace(apiBaseAddressSetting)
+    && !clientBaseAddress.IsLoopback)
+{
+    apiBaseAddress = clientBaseAddress;
+}
+
+if (apiBaseAddress is null)
+{
+    throw new InvalidOperationException(
+        "The ApiBaseAddress configuration must be an absolute HTTP(S) URI or a URI relative to the client.");
 }
 
 builder.Services.AddScoped<UserSessionService>();

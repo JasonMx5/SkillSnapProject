@@ -1,0 +1,24 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+COPY . .
+RUN dotnet restore SkillSnap.sln
+RUN dotnet publish SkillSnap.Client/SkillSnap.Client.csproj \
+    --configuration Release \
+    --no-restore \
+    --output /out/client
+RUN dotnet publish SkillSnap.Api/SkillSnap.Api.csproj \
+    --configuration Release \
+    --no-restore \
+    --output /out/api
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+WORKDIR /app
+
+COPY --from=build /out/api/ ./
+COPY --from=build /out/client/wwwroot/ ./wwwroot/
+
+ENV ASPNETCORE_HTTP_PORTS=10000
+EXPOSE 10000
+
+ENTRYPOINT ["sh", "-c", "dotnet SkillSnap.Api.dll --urls http://0.0.0.0:${PORT:-10000}"]

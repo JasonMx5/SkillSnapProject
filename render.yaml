@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: skillsnap
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    disk:
+      name: skillsnap-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__DefaultConnection
+        value: Data Source=/var/data/skillsnap.db
+      - key: Jwt__Issuer
+        value: SkillSnap.Api
+      - key: Jwt__Audience
+        value: SkillSnap.Client
+      - key: Jwt__Key
+        generateValue: true
+      - key: Storage__Provider
+        value: AzureBlob
+      - key: Storage__BlobServiceUri
+        value: https://skillsnapjmartinez2911.blob.core.windows.net/
+      - key: Storage__ContainerName
+        value: project-images
+      - key: AZURE_TENANT_ID
+        sync: false
+      - key: AZURE_CLIENT_ID
+        sync: false
+      - key: AZURE_CLIENT_SECRET
+        sync: false
