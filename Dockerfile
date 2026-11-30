@@ -3,24 +3,15 @@ WORKDIR /src
 
 COPY . .
 RUN dotnet restore SkillSnap.sln
-RUN dotnet publish SkillSnap.Client/SkillSnap.Client.csproj \
-    --configuration Release \
-    --no-restore \
-    --output /out/client
+# Publish only the API project; because of the project reference, it automatically builds and embeds the client assets into wwwroot
 RUN dotnet publish SkillSnap.Api/SkillSnap.Api.csproj \
     --configuration Release \
-    --no-restore \
-    --output /out/api
-
-# Verify that ICU and WebAssembly assets were successfully compiled
-RUN echo "=== Archivos ICU publicados ===" && \
-    find /out/client/wwwroot -iname "*icudt*" -type f
+    --output /out/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 
-COPY --from=build /out/api/ ./
-COPY --from=build /out/client/wwwroot/ ./wwwroot/
+COPY --from=build /out/publish/ ./
 
 ENV ASPNETCORE_HTTP_PORTS=10000
 EXPOSE 10000
