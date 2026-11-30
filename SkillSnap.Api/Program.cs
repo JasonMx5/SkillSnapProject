@@ -8,6 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 using SkillSnap.Api;
 using SkillSnap.Api.Models;
 using SkillSnap.Api.Services;
+using Microsoft.AspNetCore.Components.WebAssembly.Server;
 
 var builder = WebApplication.CreateBuilder(args);
 var webRootPath = builder.Environment.WebRootPath
@@ -108,8 +109,9 @@ if (app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 }
 
-app.UseDefaultFiles();
+app.UseBlazorFrameworkFiles();
 app.UseStaticFiles();
+app.UseDefaultFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

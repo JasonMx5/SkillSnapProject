@@ -22,3 +22,6 @@ ENV ASPNETCORE_HTTP_PORTS=10000
 EXPOSE 10000
 
 ENTRYPOINT ["sh", "-c", "dotnet SkillSnap.Api.dll --urls http://0.0.0.0:${PORT:-10000}"]
+
+RUN echo "=== Archivos ICU publicados ===" && \
+    find /out/client -iname "*icudt*" -type f
