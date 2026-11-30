@@ -12,6 +12,10 @@ RUN dotnet publish SkillSnap.Api/SkillSnap.Api.csproj \
     --no-restore \
     --output /out/api
 
+
+RUN echo "=== Archivos ICU publicados ===" && \
+    find /out/client -iname "*icudt*" -type f
+
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 
@@ -22,6 +26,3 @@ ENV ASPNETCORE_HTTP_PORTS=10000
 EXPOSE 10000
 
 ENTRYPOINT ["sh", "-c", "dotnet SkillSnap.Api.dll --urls http://0.0.0.0:${PORT:-10000}"]
-
-RUN echo "=== Archivos ICU publicados ===" && \
-    find /out/client -iname "*icudt*" -type f
