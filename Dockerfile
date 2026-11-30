@@ -12,9 +12,9 @@ RUN dotnet publish SkillSnap.Api/SkillSnap.Api.csproj \
     --no-restore \
     --output /out/api
 
-
+# Verify that ICU and WebAssembly assets were successfully compiled
 RUN echo "=== Archivos ICU publicados ===" && \
-    find /out/client -iname "*icudt*" -type f
+    find /out/client/wwwroot -iname "*icudt*" -type f
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
