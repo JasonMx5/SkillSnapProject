@@ -1,4 +1,5 @@
 using System.Text;
+using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -11,6 +12,22 @@ using SkillSnap.Api.Services;
 using Microsoft.AspNetCore.Components.WebAssembly.Server;
 
 var builder = WebApplication.CreateBuilder(args);
+var localEnvPath = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "..", ".env.local"));
+if (File.Exists(localEnvPath))
+{
+    Env.NoClobber().Load(localEnvPath);
+    builder.Configuration.AddEnvironmentVariables();
+}
+
+var databaseUrl = builder.Configuration["DATABASE_URL"];
+var postgresConnectionString = string.IsNullOrWhiteSpace(databaseUrl)
+    ? null
+    : NeonPostgresConnection.ParseDatabaseUrl(databaseUrl);
+if (postgresConnectionString is null && builder.Environment.IsProduction())
+{
+    throw new InvalidOperationException("Set DATABASE_URL to a Neon PostgreSQL connection URI in production.");
+}
+
 var webRootPath = builder.Environment.WebRootPath
     ?? Path.Combine(builder.Environment.ContentRootPath, "wwwroot");
 Directory.CreateDirectory(Path.Combine(webRootPath, "uploads"));
@@ -31,7 +48,21 @@ builder.Services.AddCors(options =>
     });
 });
 builder.Services.AddDbContext<SkillSnapContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+{
+    if (postgresConnectionString is null)
+    {
+        options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
+    }
+    else
+    {
+        options.UseNpgsql(postgresConnectionString);
+    }
+});
+if (postgresConnectionString is not null)
+{
+    builder.Services.AddDbContext<PostgresSkillSnapContext>(options =>
+        options.UseNpgsql(postgresConnectionString));
+}
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddEntityFrameworkStores<SkillSnapContext>()
     .AddDefaultTokenProviders();
@@ -65,7 +96,15 @@ app.Services.GetRequiredService<ProjectImageStorage>();
 await using (var scope = app.Services.CreateAsyncScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<SkillSnapContext>();
-    await dbContext.Database.MigrateAsync();
+    if (postgresConnectionString is null)
+    {
+        await dbContext.Database.MigrateAsync();
+    }
+    else
+    {
+        var postgresContext = scope.ServiceProvider.GetRequiredService<PostgresSkillSnapContext>();
+        await postgresContext.Database.MigrateAsync();
+    }
 
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 

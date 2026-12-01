@@ -1,6 +1,18 @@
 # SkillSnapProject
 A Coursera Capstone project
 
+## Database
+
+The API uses Neon PostgreSQL when `DATABASE_URL` is set. Locally, the API loads that value from the repository-root `.env.local` file created by the Neon CLI; in Render, configure `DATABASE_URL` as a secret environment variable using the pooled connection URI from Neon. The API converts the PostgreSQL URI to an Npgsql connection string and requires TLS.
+
+When `DATABASE_URL` is not set, Development uses the existing SQLite database. SQLite and PostgreSQL have separate EF Core migration sets; create PostgreSQL migrations with:
+
+```powershell
+dotnet ef migrations add <MigrationName> --project SkillSnap.Api --startup-project SkillSnap.Api --context PostgresSkillSnapContext --output-dir Migrations\Postgres
+```
+
+The initial PostgreSQL migration creates the current schema but does not copy data from an existing SQLite database.
+
 ## Project image storage
 
 The API stores image uploads locally during Development by default. In non-development environments, it expects Azure Blob Storage to be configured. Images are served through the API at `/uploads/{fileName}`; the blob container can remain private.
@@ -17,12 +29,13 @@ To explicitly keep using local disk, set `Storage__Provider=Local`. Existing ima
 
 ## Deploy to Render
 
-The root `render.yaml` deploys the Blazor client and API together as one Docker web service. The API serves the client from the same origin, applies EF Core migrations at startup, and uses a Render persistent disk for SQLite.
+The root `render.yaml` deploys the Blazor client and API together as one Docker web service. The API serves the client from the same origin and applies EF Core migrations at startup. PostgreSQL data is stored in Neon, not on Render's ephemeral filesystem.
 
 1. Push the deployment files to the GitHub branch you want Render to deploy.
-2. In Render, create a **Blueprint** from the repository and apply `render.yaml`. The service uses a paid compute plan because Render persistent disks aren't available on free web services.
-3. Create an Azure service principal for the Render API and grant it **Storage Blob Data Contributor** on the storage account. Provide `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, and `AZURE_CLIENT_SECRET` in the Render environment. The Blob service URI and container are preconfigured for the existing `project-images` container.
-4. Wait for the service to become live, then register your account. Add `BootstrapAdmin__Email` in the Render environment with that account's email and restart the service to grant it the Admin role.
-5. Test login, project management, enrollments, and image uploads at the Render service URL.
+2. In Render, create or update a **Blueprint** from the repository and apply `render.yaml`. The service is configured to use Render's free web-service plan and does not attach a persistent disk.
+3. Set `DATABASE_URL` in the Render service environment to the pooled PostgreSQL connection URI from the Neon production branch. Keep it secret; do not commit it. The API requires this setting in Production and applies the PostgreSQL migrations at startup.
+4. Create an Azure service principal for the Render API and grant it **Storage Blob Data Contributor** on the storage account. Provide `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, and `AZURE_CLIENT_SECRET` in the Render environment. The Blob service URI and container are preconfigured for the existing `project-images` container.
+5. Wait for the service to become live, then register your account. Add `BootstrapAdmin__Email` in the Render environment with that account's email and restart the service to grant it the Admin role.
+6. Test login, project management, enrollments, and image uploads at the Render service URL.
 
-The SQLite database is stored at `/var/data/skillsnap.db` on the persistent disk. The service must remain a single instance; Render disks aren't shared between instances. Keep a separate database backup before making production schema changes. The seed endpoint is disabled outside Development.
+The Neon database starts with the schema but no copy of existing SQLite records; export and import data separately if you need to preserve it. Project images use Azure Blob Storage, but private application documents are currently stored on the API filesystem and can still be lost on Render redeploys. The seed endpoint is disabled outside Development.

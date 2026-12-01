@@ -8,3 +8,6 @@
 /SkillSnap.Api/*.db-wal
 
 /SkillSnap.Api/wwwroot/uploads/
+.neon
+node_modules/
+.env.local

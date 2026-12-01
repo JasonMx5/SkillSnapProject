@@ -4,8 +4,9 @@ using SkillSnap.Api.Models;
 
 namespace SkillSnap.Api;
 
-public class SkillSnapContext(DbContextOptions<SkillSnapContext> options)
+public abstract class SkillSnapContextBase<TContext>(DbContextOptions<TContext> options)
     : IdentityDbContext<ApplicationUser>(options)
+    where TContext : DbContext
 {
     public DbSet<PortfolioUser> PortfolioUsers => Set<PortfolioUser>();
 
@@ -70,3 +71,6 @@ public class SkillSnapContext(DbContextOptions<SkillSnapContext> options)
             .HasIndex(notification => new { notification.UserId, notification.CreatedAtUtc });
     }
 }
+
+public sealed class SkillSnapContext(DbContextOptions<SkillSnapContext> options)
+    : SkillSnapContextBase<SkillSnapContext>(options);

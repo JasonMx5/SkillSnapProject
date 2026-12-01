@@ -2,18 +2,14 @@ services:
   - type: web
     name: skillsnap
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
-    disk:
-      name: skillsnap-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: ASPNETCORE_ENVIRONMENT
         value: Production
-      - key: ConnectionStrings__DefaultConnection
-        value: Data Source=/var/data/skillsnap.db
+      - key: DATABASE_URL
+        sync: false
       - key: Jwt__Issuer
         value: SkillSnap.Api
       - key: Jwt__Audience
